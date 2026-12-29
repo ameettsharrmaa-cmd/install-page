@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Install test build</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;color:#0F2A5F;background:#EEF3FF}a{display:inline-block;margin-top:24px;padding:16px 28px;border-radius:14px;background:#1D4ED8;color:#fff;text-decoration:none;font-weight:600;font-size:18px}p{max-width:420px;margin:12px auto;line-height:1.5}</style></head>
+<body><h1>Test build</h1><a id="b" hidden>Install</a><p id="t">This link is incomplete. Please open the full link.</p>
+<script>
+var id=location.hash.slice(1);
+if(/^[0-9a-f]{32}$/.test(id)){
+  var m='https://gist.githubusercontent.com/ameettsharrmaa-cmd/'+id+'/raw/manifest.plist';
+  var b=document.getElementById('b');
+  b.href='itms-services://?action=download-manifest&url='+encodeURIComponent(m);
+  b.hidden=false;
+  document.getElementById('t').textContent='Open this page in Safari on the iPhone. Developer Mode must be on.';
+}
+</script></body></html>
